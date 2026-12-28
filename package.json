@@ -1,0 +1,26 @@
+{
+  "name": "threejs-horse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node scripts/serve.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "playwright test",
+    "build": "esbuild src/horse.js --bundle --minify --format=esm --outfile=site/horse.bundle.js --legal-comments=linked",
+    "prepreview": "npm run build",
+    "lint:title": "commitlint"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "three": "0.188.0",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0"
+  }
+}
