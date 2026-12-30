@@ -32,3 +32,12 @@ npm test
 ```
 
 The browser tests cover desktop, mobile and narrow layouts, camera controls, lighting and fallback states. Geometry tests only run once. GitHub Actions checks pull requests and publishes the built site directory from main. The Three.js MIT notice is included in [site/three.txt](site/three.txt).
+
+## Cookie at Christmas
+
+The second experiment lives in `src/cookie/`. Run `npm run preview` and visit
+[Cookie](http://127.0.0.1:8000/cookie/). The original horse stays at the root.
+
+Drag to orbit, zoom with the wheel or pinch, and choose **Call Cookie** for a silent head tilt and tail wag. Reduced motion starts paused. Without WebGL 2 the page shows an embedded still render. The portrait uses procedural geometry based on one reference photo. The photo itself is excluded.
+
+`npm run build` creates a self-contained `site/cookie/index.html` including the Three.js notice. You can also open that file offline.

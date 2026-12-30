@@ -8,7 +8,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "playwright test",
-    "build": "esbuild src/horse.js --bundle --minify --format=esm --outfile=site/horse.bundle.js --legal-comments=linked",
+    "build": "esbuild src/horse.js --bundle --minify --format=esm --outfile=site/horse.bundle.js --legal-comments=linked && node scripts/build-cookie.mjs",
     "prepreview": "npm run build",
     "lint:title": "commitlint"
   },
