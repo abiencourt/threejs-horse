@@ -1,4 +1,4 @@
-name: Horse demo CI and Pages
+name: Three.js experiments CI and Pages
 
 on:
   pull_request:
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: horse-${{ github.workflow }}-${{ github.ref }}
+  group: experiments-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -61,7 +61,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: horse-preview
+          name: experiments-preview
           path: site/
           retention-days: 7
           include-hidden-files: true
@@ -76,14 +76,14 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
       - name: Upload Pages artifact
-        if: github.repository == 'abiencourt/threejs-horse' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.repository_id == '1515759060' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site/
 
   deploy:
-    name: Deploy horse demo
-    if: github.repository == 'abiencourt/threejs-horse' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    name: Deploy experiments gallery
+    if: github.repository_id == '1515759060' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate
     runs-on: ubuntu-latest
     permissions:

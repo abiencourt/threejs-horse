@@ -6,7 +6,7 @@ test("procedural horse accepts movement, lighting and camera controls", async ({
   test.setTimeout(80000);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/threejs-horse/");
+  await page.goto("/threejs-experiments/horse/");
   await page.getByRole("button", { name: "Launch 3D experiment" }).click();
   await expect(page.locator("#horse-viewport")).toHaveAttribute("data-state", "ready", {
     timeout: 35000,
@@ -39,7 +39,7 @@ test("procedural horse accepts movement, lighting and camera controls", async ({
 
 test("horse retains the static preview if the 3D bundle fails", async ({ page }) => {
   await page.route("**/horse.bundle.js", (route) => route.abort());
-  await page.goto("/threejs-horse/");
+  await page.goto("/threejs-experiments/horse/");
   await page.getByRole("button", { name: "Launch 3D experiment" }).click();
   await expect(page.locator("#horse-viewport")).toHaveAttribute("data-state", "fallback");
   await expect(page.locator("#horse-viewport")).toHaveAttribute("data-error", "bundle");
@@ -57,7 +57,7 @@ test("horse reports an unavailable WebGL 2 context separately", async ({ page })
       return original.call(this, type, ...args);
     };
   });
-  await page.goto("/threejs-horse/");
+  await page.goto("/threejs-experiments/horse/");
   await page.getByRole("button", { name: "Launch 3D experiment" }).click();
   await expect(page.locator("#horse-viewport")).toHaveAttribute("data-error", "webgl");
   await expect(page.getByRole("status")).toContainText("WebGL 2 is unavailable");
@@ -74,7 +74,7 @@ test("horse distinguishes scene initialization errors from missing files and Web
       body: 'export function startHorse() { throw new Error("Scene initialization failed") }',
     }),
   );
-  await page.goto("/threejs-horse/");
+  await page.goto("/threejs-experiments/horse/");
   await page.getByRole("button", { name: "Launch 3D experiment" }).click();
   await expect(page.locator("#horse-viewport")).toHaveAttribute("data-error", "initialization");
   await expect(page.getByRole("status")).toContainText("The 3D scene could not start");
@@ -90,7 +90,7 @@ test("horse falls back to a context without antialiasing", async ({ page }) => {
       return original.call(this, type, ...args);
     };
   });
-  await page.goto("/threejs-horse/");
+  await page.goto("/threejs-experiments/horse/");
   await page.getByRole("button", { name: "Launch 3D experiment" }).click();
   await expect(page.locator("#horse-viewport")).toHaveAttribute("data-state", "ready", {
     timeout: 35000,

@@ -10,6 +10,7 @@ const mime = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
   ".webp": "image/webp",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
@@ -19,14 +20,14 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? "/", "http://localhost");
     if (url.pathname === "/") {
-      res.writeHead(302, { Location: "/threejs-horse/" }).end();
+      res.writeHead(302, { Location: "/threejs-experiments/" }).end();
       return;
     }
-    if (!url.pathname.startsWith("/threejs-horse/")) {
+    if (!url.pathname.startsWith("/threejs-experiments/")) {
       res.writeHead(404).end();
       return;
     }
-    const pathname = decodeURIComponent(url.pathname.slice("/threejs-horse".length));
+    const pathname = decodeURIComponent(url.pathname.slice("/threejs-experiments".length));
     let path = resolve(root, "." + pathname);
     if (path !== root && !path.startsWith(root + sep)) {
       res.writeHead(403).end("Forbidden");
@@ -53,5 +54,5 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(port, "127.0.0.1", () => {
-  console.log(`Horse preview: http://127.0.0.1:${port}`);
+  console.log(`Three.js experiments preview: http://127.0.0.1:${port}`);
 });

@@ -3,128 +3,66 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>A ride through the meadow · Adrien Biencourt</title>
-    <link rel="stylesheet" href="./style.css" />
+    <title>Three.js experiments · Adrien Biencourt</title>
     <meta
       name="description"
-      content="Explore a procedural 3D horse in a mountain meadow. Switch gaits, orbit the camera and try dusk lighting."
+      content="Two AI-assisted, procedural 3D experiments: a horse in a meadow and Cookie at Christmas."
     />
+    <link rel="stylesheet" href="./gallery.css" />
   </head>
   <body>
-    <main>
-      <section class="horse-panel" aria-labelledby="horse-demo-title">
-        <div class="horse-panel-head">
-          <div>
-            <div class="section-label"><span></span> Three.js horse</div>
-            <h1 id="horse-demo-title">A ride through the meadow</h1>
-          </div>
-          <span class="horse-technology"
-            ><a href="https://github.com/abiencourt/threejs-horse">View source ↗</a></span
-          >
-        </div>
-        <div class="horse-viewport" id="horse-viewport" data-state="preview">
+    <header class="shell masthead">
+      <a href="https://bncrt.com/">Adrien Biencourt.</a
+      ><a href="https://github.com/abiencourt/threejs-horse">View source ↗</a>
+    </header>
+    <main class="shell">
+      <h1>Three.js experiments<span>.</span></h1>
+      <p class="intro">
+        Two animals, two different challenges. Explore a procedural horse's movement and a portrait
+        of Cookie created from a single photograph.
+      </p>
+      <div class="gallery">
+        <article class="experiment">
           <img
-            class="horse-poster"
             src="./horse-benchmark.webp"
-            alt="An original chestnut horse with a pale mane and a teal saddle blanket stands in a stylised landscape"
             width="960"
             height="540"
+            alt="A chestnut horse with a teal saddle blanket on a meadow trail"
           />
-          <div class="horse-canvas" id="horse-canvas"></div>
-          <div class="horse-overlay">
-            <button type="button" class="button horse-launch" id="horse-launch">
-              Launch 3D experiment <span aria-hidden="true">↗</span>
-            </button>
-            <p>Drag to orbit · scroll or pinch to zoom</p>
+          <div class="content">
+            <h2>A ride through the meadow</h2>
+            <p>
+              Switch between idle, walk and trot, follow the trail, and orbit the scene in daylight
+              or dusk.
+            </p>
+            <a class="button" href="./horse/">Open experience <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="horse-loading" id="horse-status" role="status" aria-live="polite"></div>
-          <noscript
-            ><p class="horse-noscript">
-              Enable JavaScript to explore the interactive model. The static preview remains
-              available.
-            </p></noscript
-          >
-        </div>
-        <div class="horse-controls" hidden id="horse-controls">
-          <div class="horse-control-group" role="group" aria-label="Horse movement">
-            <span>Movement</span
-            ><button type="button" aria-pressed="true" data-gait="idle">Idle</button
-            ><button type="button" aria-pressed="false" data-gait="walk">Walk</button
-            ><button type="button" aria-pressed="false" data-gait="trot">Trot</button>
+        </article>
+        <article class="experiment">
+          <img
+            src="./cookie/render.jpg"
+            width="980"
+            height="740"
+            alt="Cookie rendered in a Christmas jumper and reindeer socks beside a decorated tree"
+          />
+          <div class="content">
+            <h2>Cookie at Christmas</h2>
+            <p>
+              Orbit the festive scene, call Cookie to see her head tilt and tail wag, or pause and
+              reset the view.
+            </p>
+            <a class="button" href="./cookie/">Open experience <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="horse-control-group" role="group" aria-label="Lighting">
-            <span>Light</span><button type="button" aria-pressed="true" data-light="day">Day</button
-            ><button type="button" aria-pressed="false" data-light="dusk">Dusk</button>
-          </div>
-          <div class="horse-control-group" role="group" aria-label="Camera">
-            <button type="button" data-camera="left" aria-label="Rotate left">←</button
-            ><button type="button" data-camera="right" aria-label="Rotate right">→</button
-            ><button type="button" data-camera="zoom-in" aria-label="Zoom in">+</button
-            ><button type="button" data-camera="zoom-out" aria-label="Zoom out">−</button
-            ><button type="button" data-camera="reset">Reset</button>
-          </div>
-        </div>
-        <p class="horse-caption">
-          Choose Walk or Trot to follow the horse around the trail. Idle stops it where it is. Drag
-          to orbit, scroll or pinch to zoom.
-        </p>
-      </section>
+        </article>
+      </div>
+      <p class="note">
+        Both scenes use original procedural geometry in Three.js. Interactive rendering requires
+        WebGL 2; still previews remain available. Neither experiment is a quantitative model
+        benchmark.
+      </p>
     </main>
-    <footer>
-      <a href="https://abiencourt.github.io/">Adrien Biencourt ↗</a
-      ><a href="./three.txt">Three.js licence</a>
+    <footer class="shell masthead">
+      <a href="https://bncrt.com/">Portfolio ↗</a><a href="./three.txt">Three.js licence</a>
     </footer>
-    <script type="module">
-      const launch = document.querySelector("#horse-launch");
-      const viewport = document.querySelector("#horse-viewport");
-      const status = document.querySelector("#horse-status");
-      function showFallback(kind, message, error) {
-        viewport.dataset.state = "fallback";
-        viewport.dataset.error = kind;
-        status.textContent = message;
-        document.querySelector("#horse-controls").hidden = true;
-        document.querySelector("#horse-canvas").replaceChildren();
-        console.warn("Horse demo:", kind, error);
-        launch.textContent = "Reload page";
-        launch.disabled = false;
-      }
-      launch.addEventListener("click", async () => {
-        if (viewport.dataset.state === "fallback") {
-          location.reload();
-          return;
-        }
-        launch.disabled = true;
-        viewport.dataset.state = "loading";
-        status.textContent = "Loading the 3D scene…";
-        let startHorse;
-        try {
-          ({ startHorse } = await import("./horse.bundle.js"));
-        } catch (error) {
-          showFallback(
-            "bundle",
-            "The 3D demo file could not be loaded. If previewing locally, run npm run build, then reload. The static preview is still available.",
-            error,
-          );
-          return;
-        }
-        try {
-          await startHorse();
-        } catch (error) {
-          if (error?.name === "HorseWebGLUnavailableError") {
-            showFallback(
-              "webgl",
-              "WebGL 2 is unavailable in this browser. Check your browser’s graphics acceleration settings or try another supported browser. The static preview is still available.",
-              error,
-            );
-          } else {
-            showFallback(
-              "initialization",
-              "The 3D scene could not start. Reload the page or try another browser; details are in the browser console. The static preview is still available.",
-              error,
-            );
-          }
-        }
-      });
-    </script>
   </body>
 </html>
