@@ -1,34 +1,37 @@
-# A ride through the meadow
+# Three.js experiments
 
-[Launch the Three.js demo](https://abiencourt.github.io/threejs-horse/) · [Adrien Biencourt](https://abiencourt.github.io/)
+Two AI-assisted procedural 3D scenes developed through ChatGPT prompts. The horse explores animation and foot placement; Cookie explores visual likeness from one reference photograph. Both are original scenes built with JavaScript and Three.js; neither is a quantitative benchmark.
 
-![A procedural chestnut horse on a mountain trail](site/horse-benchmark.webp)
+## Experiences
 
-Choose Walk or Trot to follow the horse. Idle stops it on the trail. Drag to orbit, scroll or pinch to zoom, or use the camera buttons. Switch to dusk to see how the lighting changes.
+| A ride through the meadow                                          | Cookie at Christmas                                                                  |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| ![Procedural horse on a mountain trail](site/horse-benchmark.webp) | ![Cookie rendered in a festive scene](src/cookie/poster.jpg)                         |
+| Walk, trot, orbit the camera and change lighting.                  | Orbit, call Cookie for a silent head tilt and tail wag, and pause or reset the view. |
+| [Horse source](src/horse.js)                                       | [Cookie source](src/cookie/main.js)                                                  |
 
-Inspired by [Fireship's Horse Benchmark](https://www.youtube.com/watch?v=aPqG5OIbiJo), this AI-assisted experiment builds an original horse and landscape from geometry in JavaScript. It uses no downloaded horse model. The motion is illustrative, with no benchmark score or claim of biomechanical accuracy.
-
-## How the walk works
-
-The body moves around a circular trail. While a hoof is planted, its local position follows the inverse of that motion. During the swing it lifts and moves forward. Walking staggers all four feet, while trotting pairs diagonally opposite legs. The [gait tests](tests/gait.spec.mjs) measure slippage and forward travel across an entire stride.
+The gallery and experiences are static builds with WebGL 2 support and still-image fallbacks. Cookie's source is based on one photograph, not a reconstruction of every angle. The horse uses stance and swing calculations, with [gait tests](tests/gait.spec.mjs) checking planted-hoof motion rather than biomechanical accuracy.
 
 ## Run locally
 
-Use Node.js 22 or newer and a browser with WebGL 2.
+Node.js 22+ is required.
 
 ```sh
 npm ci
 npm run preview
 ```
 
-Open <http://127.0.0.1:8000/threejs-horse/>. The preview builds the JavaScript bundle automatically. The image remains available when WebGL 2 is unavailable.
+Open <http://127.0.0.1:8000/threejs-experiments/> for the gallery. The individual experiences are at `horse/` and `cookie/`. The preview builds both scenes automatically.
 
-## Verify and deploy
+## Verify and build
 
 ```sh
 npx playwright install chromium --only-shell
 npm run format:check
+npm run build
 npm test
 ```
 
-The browser tests cover desktop, mobile and narrow layouts, camera controls, lighting and fallback states. Geometry tests only run once. GitHub Actions checks pull requests and publishes the built site directory from main. The Three.js MIT notice is included in [site/three.txt](site/three.txt).
+The build produces `site/` with the gallery and both experiences. Cookie's page is self-contained and can also be opened offline. Desktop, mobile and narrow browser tests cover the gallery, controls and fallback behaviour. GitHub Actions validates pull requests and publishes the built directory from main.
+
+Inspired by [Fireship's Horse Benchmark](https://www.youtube.com/watch?v=aPqG5OIbiJo). Personal experiments by [Adrien Biencourt](https://bncrt.com/), unaffiliated with Fireship or Nintendo. Three.js is distributed under its [MIT licence](site/three.txt).

@@ -1,0 +1,124 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #eef4ed;
+  background: #101718;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible {
+  outline: 3px solid #90e2b9;
+  outline-offset: 4px;
+}
+.shell {
+  width: min(1120px, calc(100% - 36px));
+  margin-inline: auto;
+}
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-block: 22px;
+  color: #c2d0c8;
+  font-size: 14px;
+  border-bottom: 1px solid #344843;
+}
+main {
+  flex: 1;
+  padding-block: clamp(36px, 6vw, 82px);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(36px, 6vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+h1 span {
+  color: #90e2b9;
+}
+.intro {
+  max-width: 700px;
+  font-size: 18px;
+  color: #c2d0c8;
+  line-height: 1.65;
+  margin: 20px 0 34px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.experiment {
+  border: 1px solid #344843;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #192526;
+  display: flex;
+  flex-direction: column;
+}
+.experiment img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  height: auto;
+  display: block;
+}
+.content {
+  padding: clamp(18px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+h2 {
+  margin: 0;
+  font-size: clamp(23px, 3vw, 31px);
+  letter-spacing: -0.04em;
+}
+.content p {
+  color: #c2d0c8;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+.button {
+  background: #90e2b9;
+  color: #10251c;
+  padding: 12px 19px;
+  border-radius: 999px;
+  font-weight: 700;
+  margin-top: auto;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.button:hover {
+  background: #b6f5d6;
+}
+.note {
+  max-width: 760px;
+  color: #c2d0c8;
+  line-height: 1.65;
+  margin-top: 30px;
+  font-size: 14px;
+}
+footer.masthead {
+  border-top: 1px solid #344843;
+  border-bottom: 0;
+}
+@media (max-width: 680px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
